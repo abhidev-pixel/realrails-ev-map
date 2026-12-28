@@ -79,7 +79,7 @@ export default function MapStage({ onCountChange, filters }: Props) {
       params.append("operator_id", filters.operator);
     }
 
-    const API = process.env.NEXT_PUBLIC_API_BASE_URL;
+    const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
     const url = `${API}/api/stations/filtered?${params.toString()}`;
     console.log("🔍 FETCH URL:", url);
 

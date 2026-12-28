@@ -109,6 +109,15 @@ def load_data():
     global store_df, LAST_HASH
 
     if not EXCEL_PATH.exists():
+        if DATA_PATH.exists():
+            log.info("📦 Excel file missing; loading cached dataset from %s", DATA_PATH)
+            df = pd.read_pickle(DATA_PATH)
+            new_hash = compute_hash(df)
+            with data_lock:
+                store_df = df
+                LAST_HASH = new_hash
+            log.info(f"✅ Loaded {len(df)} stations from cache")
+            return
         log.error("❌ Excel file missing")
         return
 
