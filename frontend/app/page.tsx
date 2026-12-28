@@ -221,7 +221,7 @@ export default function Page() {
   };
 
   return (
-    <div className="w-screen h-screen bg-dex-surface text-white flex flex-col overflow-hidden">
+    <div className="w-full min-h-screen md:h-screen bg-dex-surface text-white flex flex-col md:overflow-hidden">
 
       <Topbar
         stationCount={stationCount}
@@ -229,17 +229,17 @@ export default function Page() {
         isLoading={!backendMetrics}
       />
 
-      <div className="absolute top-16 left-6 z-50">
-        <FilterPanel
-          filters={filters}
-          onChange={setFilters}
-          countryOptions={countries}
-        />
-      </div>
+      <div className="flex flex-col md:flex-row flex-1 w-full md:min-h-0">
 
-      <div className="flex flex-1 w-full h-full">
+        <div className="relative w-full h-[55vh] min-h-[340px] md:h-full md:flex-1 bg-dex-surface">
+          <div className="absolute top-3 left-3 right-3 md:top-4 md:left-6 md:right-auto z-40">
+            <FilterPanel
+              filters={filters}
+              onChange={setFilters}
+              countryOptions={countries}
+            />
+          </div>
 
-        <div className="flex-1 h-full bg-dex-surface">
           <MapStage
             key={refreshKey}
             onCountChange={setStationCount}

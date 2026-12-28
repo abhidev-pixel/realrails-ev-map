@@ -19,7 +19,7 @@ type Props = {
 
 export function Sidebar({ metrics, onRefresh, topOperators = [] }: Props) {
 
-  const API = process.env.NEXT_PUBLIC_API_BASE_URL;
+  const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
 
   const [localOperators, setLocalOperators] = useState<
     { operator_name?: string; operator_id?: string | number; count: number }[]
@@ -67,7 +67,7 @@ export function Sidebar({ metrics, onRefresh, topOperators = [] }: Props) {
     : validOperators;
 
   return (
-    <aside className="w-[360px] h-full bg-dex-surface border-l border-dex-border flex flex-col">
+    <aside className="w-full md:w-[360px] md:h-full bg-dex-surface border-t md:border-t-0 md:border-l border-dex-border flex flex-col shrink-0">
 
       <div className="flex-1 overflow-y-auto px-5 py-5">
 

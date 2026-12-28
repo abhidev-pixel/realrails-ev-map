@@ -65,12 +65,12 @@ export default function FilterPanel({
   }, [filters.region, countryOptions]);
 
   return (
-    <div className="bg-[#0B1117]/90 backdrop-blur-md border border-[#1F2937] px-4 py-3 rounded-lg flex gap-3 items-center z-50">
+    <div className="bg-[#0B1117]/90 backdrop-blur-md border border-[#1F2937] px-3 py-2.5 md:px-4 md:py-3 rounded-lg flex flex-col sm:flex-row gap-2 sm:gap-3 items-stretch sm:items-center w-full md:w-auto z-50">
         
-      <div className="relative" ref={dropdownRef}>
+      <div className="relative w-full sm:w-auto" ref={dropdownRef}>
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`text-xs px-3 py-1.5 rounded w-56 text-left flex justify-between items-center transition
+          className={`text-xs px-3 py-1.5 rounded w-full sm:w-56 text-left flex justify-between items-center transition
           
           ${
             selectedCount > 0
@@ -88,7 +88,7 @@ export default function FilterPanel({
         </button>
 
         {isOpen && (
-          <div className="absolute top-11 left-0 w-64 bg-[#0D141C] border border-[#1F2937] rounded shadow-2xl flex flex-col">
+          <div className="absolute top-11 left-0 w-full sm:w-64 bg-[#0D141C] border border-[#1F2937] rounded shadow-2xl flex flex-col z-50">
             <input
               autoFocus
               placeholder="Search countries..."
@@ -125,7 +125,7 @@ export default function FilterPanel({
         placeholder="Search operator"
         value={filters.operator}
         onChange={(e) => onChange({ ...filters, operator: e.target.value })}
-        className={`text-xs px-3 py-1.5 rounded w-48 transition-all duration-200
+        className={`text-xs px-3 py-1.5 rounded w-full sm:w-48 transition-all duration-200
           ${
             filters.operator && filters.operator !== ""
               ? "bg-[#030712] border border-[#38BDF8] text-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.4)]"
