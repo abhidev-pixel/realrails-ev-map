@@ -65,34 +65,34 @@ export default function FilterPanel({
   }, [filters.region, countryOptions]);
 
   return (
-    <div className="bg-[#0B1117]/90 backdrop-blur-md border border-[#1F2937] px-3 py-2.5 md:px-4 md:py-3 rounded-lg flex flex-col sm:flex-row gap-2 sm:gap-3 items-stretch sm:items-center w-full md:w-auto z-50">
+    <div className="hud-glass px-3 py-2.5 md:px-3.5 md:py-2.5 rounded-xl flex flex-col sm:flex-row gap-2 sm:gap-2.5 items-stretch sm:items-center w-full md:w-auto z-40">
         
       <div className="relative w-full sm:w-auto" ref={dropdownRef}>
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`text-xs px-3 py-1.5 rounded w-full sm:w-56 text-left flex justify-between items-center transition
+          className={`text-xs px-3 py-1.5 rounded-lg w-full sm:w-52 text-left flex justify-between items-center transition
           
           ${
             selectedCount > 0
-              ? "bg-[#030712] border border-[#38BDF8] text-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.4)]"
-              : "bg-[#030712] border border-[#1F2937] text-[#E5E7EB]"
+              ? "bg-[#04080F] border border-emerald-400 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.35)]"
+              : "bg-[#04080F]/90 border border-slate-700/80 text-slate-200 hover:border-emerald-500/50"
           }`}
         >
           <span className="truncate">
             {selectedLabel}
           </span>
 
-          <span className="text-[10px] opacity-50">
+          <span className="text-[10px] opacity-60">
             {isOpen ? "▲" : "▼"}
           </span>
         </button>
 
         {isOpen && (
-          <div className="absolute top-11 left-0 w-full sm:w-64 bg-[#0D141C] border border-[#1F2937] rounded shadow-2xl flex flex-col z-50">
+          <div className="absolute top-11 left-0 w-full sm:w-64 bg-[#070B12] border border-emerald-500/30 rounded-lg shadow-2xl flex flex-col z-50">
             <input
               autoFocus
               placeholder="Search countries..."
-              className="p-2.5 text-xs bg-[#161B22] border-b border-[#1F2937] outline-none text-white"
+              className="p-2.5 text-xs bg-[#0B111A] border-b border-slate-800 outline-none text-white rounded-t-lg"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -103,13 +103,13 @@ export default function FilterPanel({
                 return (
                   <label
                     key={id}
-                    className="flex items-center gap-2 px-3 py-2 hover:bg-[#1F2937] cursor-pointer text-xs text-gray-300 rounded"
+                    className="flex items-center gap-2 px-3 py-2 hover:bg-emerald-500/10 cursor-pointer text-xs text-slate-200 rounded"
                   >
                     <input
                       type="checkbox"
                       checked={filters.region.includes(id)}
                       onChange={() => toggleCountry(id)}
-                      className="accent-[#38BDF8]"
+                      className="accent-emerald-400"
                     />
                     {c.country_name}
                   </label>
@@ -120,16 +120,16 @@ export default function FilterPanel({
         )}
       </div>
 
-      {/* ✅ OPERATOR → SAME BLUE STYLE WHEN ACTIVE */}
+      {/* OPERATOR SEARCH */}
       <input
-        placeholder="Search operator"
+        placeholder="Search operator..."
         value={filters.operator}
         onChange={(e) => onChange({ ...filters, operator: e.target.value })}
-        className={`text-xs px-3 py-1.5 rounded w-full sm:w-48 transition-all duration-200
+        className={`text-xs px-3 py-1.5 rounded-lg w-full sm:w-44 outline-none transition-all duration-200
           ${
             filters.operator && filters.operator !== ""
-              ? "bg-[#030712] border border-[#38BDF8] text-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.4)]"
-              : "bg-[#030712] border border-[#1F2937] text-[#E5E7EB]"
+              ? "bg-[#04080F] border border-emerald-400 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.35)]"
+              : "bg-[#04080F]/90 border border-slate-700/80 text-slate-200 focus:border-emerald-500/60"
           }
         `}
       />

@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "EV Rail Intelligence",
-  description: "Global EV Charging Network",
+  title: "VoltStream Command — Global EV Telemetry",
+  description: "Obsidian Pulse Cinematic EV Charging Intelligence Interface",
 };
 
 export default function RootLayout({
